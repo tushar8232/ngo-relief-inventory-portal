@@ -4,6 +4,7 @@ const cors = require('cors');
 require('dotenv').config();
 
 const inventoryRoutes = require('./routes/inventoryRoutes');
+const donationRoutes = require('./routes/donationRoutes');
 
 const app = express();
 app.use(cors());
@@ -17,8 +18,9 @@ app.get('/', (req, res) => {
   res.send('NGO Relief Inventory API is running...');
 });
 
-// Mount Inventory API routes
+// Mount API routes
 app.use('/api/inventory', inventoryRoutes);
+app.use('/api/donations', donationRoutes);
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(PORT, () => console.log('Server running on port ' + PORT));
